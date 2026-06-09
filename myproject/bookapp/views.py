@@ -1,3 +1,5 @@
+import os
+from django.conf import settings
 from django.contrib import messages
 from django.shortcuts import render, redirect, get_object_or_404
 from .models import Book
@@ -39,6 +41,9 @@ def book_update(request, pk):
     target = get_object_or_404(Book, pk=pk)
     if request.method == 'POST':
         form = BookForm(request.POST, request.FILES, instance=target)
+        if 'cover_image-clear' in request.POST:
+            # クリアがチェックされている時だけ画像を削除
+            cover_image_delete(target)
         if form.is_valid():
             form.save()
             messages.success(request, '書籍が正常に更新されました。')
@@ -53,10 +58,21 @@ def book_update(request, pk):
 def book_delete(request, pk):
     target = get_object_or_404(Book, pk=pk)
     if request.method == 'POST':
+        cover_image_delete(target)
         target.delete()
         messages.success(request, '書籍が正常に削除されました。')
         return redirect('book_list')
     return render(request, 'bookapp/book_confirm_delete.html', {'book': target})
+
+# =============================================================================
+# 画像ファイルの削除
+# =============================================================================
+def cover_image_delete(target):
+    if target.cover_image:
+        image_path = os.path.join(settings.MEDIA_ROOT, target.cover_image.path)
+
+        if os.path.exists(image_path):
+            os.remove(image_path)
 
 # =============================================================================
 # Messagesフレームワークのサンプル
