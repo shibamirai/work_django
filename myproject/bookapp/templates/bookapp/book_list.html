@@ -6,6 +6,13 @@
 </head>
 <body>
     <h1>書籍一覧</h1>
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li class="{{ message.tags }}">{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
     <a href="{% url 'book_create' %}">新規作成</a>
     <ul>
     {% if book_list %}
