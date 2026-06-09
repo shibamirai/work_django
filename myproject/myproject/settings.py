@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -120,6 +121,7 @@ STATIC_URL = 'static/'
 
 # 静的ファイルのディレクトリを指定
 STATICFILES_DIRS = [BASE_DIR / "static",]
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
@@ -128,3 +130,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # メッセージレベルをDEBUGに設定
 from django.contrib.messages import constants as message_constants
 MESSAGE_LEVEL = message_constants.DEBUG
+
+# メディアファイルのURL
+MEDIA_URL = '/media/'
+# メディアファイルの保存先を指定
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
