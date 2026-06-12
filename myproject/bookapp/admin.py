@@ -5,5 +5,6 @@ from .models import Book
 # Bookモデルの管理画面をカスタマイズするクラス
 class BookAdmin(admin.ModelAdmin):
     list_display = ('title', 'author', 'publication_date')
+    search_fields = ('title', 'author')
 
 admin.site.register(Book, BookAdmin)
