@@ -2,6 +2,7 @@ from django.views.generic import ListView, DetailView, CreateView, UpdateView, D
 from django.utils.timezone import localtime
 from django.urls import reverse_lazy
 from . import models
+from .forms import TodoForm
 
 # =============================================================================
 # ToDo一覧表示用のビュー：継承元はListView
@@ -25,7 +26,7 @@ class TodoDetailView(DetailView):
 class TodoCreateView(CreateView):
     model = models.Todo
     template_name = 'todoapp/todo_create.html'
-    fields = ['title', 'memo', 'completed']
+    form_class = TodoForm
     success_url = reverse_lazy('todo_list')
 
 # ============================================================
@@ -36,8 +37,8 @@ class TodoUpdateView(UpdateView):
     model = models.Todo
     # 使用するテンプレートファイルを指定
     template_name = 'todoapp/todo_update.html'
-    # フォームで使用するフィールドを指定
-    fields = ['title', 'memo', 'completed']
+    # TodoFormを使用するように変更
+    form_class = TodoForm
     # 更新成功時のリダイレクト先を指定
     success_url = reverse_lazy('todo_list')
 
