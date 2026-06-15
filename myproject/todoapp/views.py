@@ -1,4 +1,4 @@
-from django.views.generic import ListView, DetailView, CreateView, UpdateView
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.utils.timezone import localtime
 from django.urls import reverse_lazy
 from . import models
@@ -49,3 +49,14 @@ class TodoUpdateView(UpdateView):
         print(f"タイトル：'{todo.title}' 更新時間：{localtime(todo.updated)}")
         # 親クラスのform_validを実行し、処理を続行
         return super().form_valid(form)
+
+# ============================================================
+# ToDo削除用のビュー：継承元はDeleteView
+# ============================================================
+class TodoDeleteView(DeleteView):
+    # 使用するモデルを指定（Todoモデル）
+    model = models.Todo
+    # 使用するテンプレートファイルを指定
+    template_name = 'todoapp/todo_confirm_delete.html'
+    # 削除成功時のリダイレクト先を指定
+    success_url = reverse_lazy('todo_list')
