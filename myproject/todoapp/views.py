@@ -1,6 +1,7 @@
 from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 from django.utils.timezone import localtime
 from django.urls import reverse_lazy
+from django.contrib.messages.views import SuccessMessageMixin
 from . import models
 from .forms import TodoForm
 
@@ -23,16 +24,17 @@ class TodoDetailView(DetailView):
 # =============================================================================
 # ToDo作成用のビュー：継承元はCreateView
 # =============================================================================
-class TodoCreateView(CreateView):
+class TodoCreateView(SuccessMessageMixin, CreateView):
     model = models.Todo
     template_name = 'todoapp/todo_create.html'
     form_class = TodoForm
     success_url = reverse_lazy('todo_list')
+    success_message = 'ToDoが「登録」されました。'
 
 # ============================================================
 # ToDo更新用のビュー：継承元はUpdateView
 # ============================================================
-class TodoUpdateView(UpdateView):
+class TodoUpdateView(SuccessMessageMixin, UpdateView):
     # 使用するモデルを指定（Todoモデル）
     model = models.Todo
     # 使用するテンプレートファイルを指定
@@ -41,6 +43,7 @@ class TodoUpdateView(UpdateView):
     form_class = TodoForm
     # 更新成功時のリダイレクト先を指定
     success_url = reverse_lazy('todo_list')
+    success_message = 'ToDoが「更新」されました。'
 
     # フォームのバリデーション（入力チェック）が成功した後に呼ばれるメソッド
     def form_valid(self, form):
@@ -54,10 +57,11 @@ class TodoUpdateView(UpdateView):
 # ============================================================
 # ToDo削除用のビュー：継承元はDeleteView
 # ============================================================
-class TodoDeleteView(DeleteView):
+class TodoDeleteView(SuccessMessageMixin, DeleteView):
     # 使用するモデルを指定（Todoモデル）
     model = models.Todo
     # 使用するテンプレートファイルを指定
     template_name = 'todoapp/todo_confirm_delete.html'
     # 削除成功時のリダイレクト先を指定
     success_url = reverse_lazy('todo_list')
+    success_message = 'ToDoが「削除」されました。'

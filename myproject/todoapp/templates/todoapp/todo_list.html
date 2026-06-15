@@ -5,6 +5,37 @@
     <title>一覧</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'todoapp/styles.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script>
+        // ページの読み込みが完了したら以下の処理を実行
+        document.addEventListener('DOMContentLoaded', function() {
+            // すべてのメッセージ要素（クラス名が "message"）を取得
+            var messages = document.querySelectorAll('.message');
+        
+            // 各メッセージに対して処理を実行
+            messages.forEach(function(message) {
+                // 5秒後にメッセージをフェードアウトして消す
+                setTimeout(function() {
+                // フェードアウト用のクラスを追加
+                message.classList.add('fade-out');
+                    // フェードアウトが完了した後（0.5秒後）にメッセージを削除
+                    setTimeout(function() {
+                        message.remove();
+                    }, 500); // 0.5秒後
+                }, 5000); // 5秒後
+
+                // メッセージにある閉じるボタン（クラス名が "close-btn"）のクリックイベントを設定
+                message.querySelector('.close-btn').addEventListener('click', function() {
+                    // ボタンがクリックされたらメッセージをフェードアウト
+                    message.classList.add('fade-out');
+                    // フェードアウトが完了した後にメッセージを削除
+                    setTimeout(function() {
+                        message.remove();
+                    }, 500); // 0.5秒後
+                });
+            });
+        });
+    </script>
 </head>
 <body>
     <div class="container">
@@ -13,8 +44,19 @@
         <!-- 新規登録ボタン -->
         <div class="action-buttons">
             <a href="{% url 'todo_create' %}" class="btn btn-primary">新規登録</a>
-            <a href="{% url 'menu' %}" class="btn btn-secondary">メニュー</a>
+            <a href="{% url 'menu' %}" class="btn btn-secondary">メニューへ</a>
         </div>
+        <!-- メッセージ表示セクション -->
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+            <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+                <span>{{ message }}</span>
+                <span class="close-btn">&times;</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
         <!-- ToDo項目のリスト -->
         <ul class="todo-list">
             {% for todo in todos %}
