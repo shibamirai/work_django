@@ -56,8 +56,8 @@ sqlite3 コマンドを Windows で使用するには SQLite CLI をインスト
 
 [SQLite3インストールガイド](https://zenn.dev/enlog/articles/cc37c08f4b6d3f)
 
-
 ※ SQLite をインストールしなくても VS Code の拡張機能で SQLite の操作をできるもの（SQLite3 Editor など）を使うこともできます。
+
 ## CHAPTER 8 データの登録・更新・削除　(更新系処理)
 ## CHAPTER 9 データ分析の実装
 ## CHAPTER 10 認証と認可

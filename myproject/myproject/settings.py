@@ -135,3 +135,6 @@ MESSAGE_LEVEL = message_constants.DEBUG
 MEDIA_URL = '/media/'
 # メディアファイルの保存先を指定
 MEDIA_ROOT = BASE_DIR / 'media'
+
+LOGIN_URL = '/'
+LOGIN_REDIRECT_URL = 'menu/'

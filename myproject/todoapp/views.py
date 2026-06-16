@@ -9,13 +9,14 @@ from django.views.generic import ListView, DetailView, CreateView, UpdateView, D
 from django.utils.timezone import localtime
 from django.urls import reverse_lazy
 from django.contrib.messages.views import SuccessMessageMixin
+from django.contrib.auth.mixins import LoginRequiredMixin
 from . import models
 from .forms import TodoForm
 
 # =============================================================================
-# ToDo一覧表示用のビュー：継承元はListView
+# ToDo一覧表示用のビュー：継承元はListView + LoginRequiredMixin
 # =============================================================================
-class TodoListView(ListView):
+class TodoListView(LoginRequiredMixin, ListView):
     model = models.Todo
     template_name = 'todoapp/todo_list.html'
     context_object_name = 'todos'
