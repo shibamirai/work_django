@@ -9,7 +9,7 @@ from django.views.generic import ListView, DetailView, CreateView, UpdateView, D
 from django.utils.timezone import localtime
 from django.urls import reverse_lazy
 from django.contrib.messages.views import SuccessMessageMixin
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from . import models
 from .forms import TodoForm
 
@@ -21,28 +21,34 @@ class TodoListView(LoginRequiredMixin, ListView):
     template_name = 'todoapp/todo_list.html'
     context_object_name = 'todos'
 
-# =============================================================================
-# ToDo詳細表示用のビュー：継承元はDetailView
-# =============================================================================
-class TodoDetailView(DetailView):
+# ============================================================
+# ToDo詳細表示用のビュー：継承元はDetailView + LoginRequiredMixin
+# ============================================================
+class TodoDetailView(LoginRequiredMixin, DetailView):
     model = models.Todo
     template_name = 'todoapp/todo_detail.html'
     context_object_name = 'todo'
 
-# =============================================================================
-# ToDo作成用のビュー：継承元はCreateView
-# =============================================================================
-class TodoCreateView(SuccessMessageMixin, CreateView):
+# ============================================================
+# ToDo作成用のビュー：継承元はCreateView + SuccessMessageMixin
+# + LoginRequiredMixin+ PermissionRequiredMixin
+# ============================================================
+class TodoCreateView(SuccessMessageMixin, LoginRequiredMixin, 
+                    PermissionRequiredMixin, CreateView):
     model = models.Todo
     template_name = 'todoapp/todo_create.html'
     form_class = TodoForm
     success_url = reverse_lazy('todo_list')
     success_message = 'ToDoが「登録」されました。'
+    # 作成権限を要求する
+    permission_required = 'todoapp.add_todo'
 
 # ============================================================
-# ToDo更新用のビュー：継承元はUpdateView
+# ToDo更新用のビュー：継承元はUpdateView + SuccessMessageMixin
+# + LoginRequiredMixin+ PermissionRequiredMixin
 # ============================================================
-class TodoUpdateView(SuccessMessageMixin, UpdateView):
+class TodoUpdateView(SuccessMessageMixin, LoginRequiredMixin, 
+                    PermissionRequiredMixin, UpdateView):
     # 使用するモデルを指定（Todoモデル）
     model = models.Todo
     # 使用するテンプレートファイルを指定
@@ -52,6 +58,8 @@ class TodoUpdateView(SuccessMessageMixin, UpdateView):
     # 更新成功時のリダイレクト先を指定
     success_url = reverse_lazy('todo_list')
     success_message = 'ToDoが「更新」されました。'
+    # 更新権限を要求する
+    permission_required = 'todoapp.change_todo'
 
     # フォームのバリデーション（入力チェック）が成功した後に呼ばれるメソッド
     def form_valid(self, form):
@@ -63,9 +71,11 @@ class TodoUpdateView(SuccessMessageMixin, UpdateView):
         return super().form_valid(form)
 
 # ============================================================
-# ToDo削除用のビュー：継承元はDeleteView
+# ToDo削除用のビュー：継承元はDeleteView + SuccessMessageMixin
+# + LoginRequiredMixin+ PermissionRequiredMixin
 # ============================================================
-class TodoDeleteView(SuccessMessageMixin, DeleteView):
+class TodoDeleteView(SuccessMessageMixin, LoginRequiredMixin, 
+                    PermissionRequiredMixin, DeleteView):
     # 使用するモデルを指定（Todoモデル）
     model = models.Todo
     # 使用するテンプレートファイルを指定
@@ -73,12 +83,14 @@ class TodoDeleteView(SuccessMessageMixin, DeleteView):
     # 削除成功時のリダイレクト先を指定
     success_url = reverse_lazy('todo_list')
     success_message = 'ToDoが「削除」されました。'
+    # 削除権限を要求する
+    permission_required = 'todoapp.delete_todo'
 
 # ============================================================
 # タスク分析用のビュークラス
-# View: Django の基本的なビュークラス
+# View: Django の基本的なビュークラス + LoginRequiredMixin
 # ============================================================
-class TodoAnalyticsView(View):
+class TodoAnalyticsView(LoginRequiredMixin, View):
     # 使用するテンプレートのパス
     template_name = 'todoapp/todo_analytics.html'
 
