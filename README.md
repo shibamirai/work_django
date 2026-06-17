@@ -66,6 +66,7 @@ sqlite3 コマンドを Windows で使用するには SQLite CLI をインスト
 ### 11-2 データの取得（全件・1件・条件検索）
 
 - リスト11.11 は views.py ではなく urls.py です
+- リスト11.16 の34行目は、見かけ上''(シングルクォーテーション)の対がずれているため、VSCode 等のエディタでエラーが表示されます。ですが実際には Django のテンプレートエンジンによって `{% url 'students_where' %}` の部分が先に変換され、最終的には `onclick="location.href='/exe04/students/'"` のように正常な HTML に置き換わるため、エラーは無視してください
 
 ## APPENDIX 1 HTML の効率的な管理 (テンプレートの継承)
 ## APPENDIX 2 アプリ品質の向上 (テストの基礎)
