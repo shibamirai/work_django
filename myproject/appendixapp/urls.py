@@ -30,4 +30,8 @@ urlpatterns = [
     # 新しいサンプルを作成するURLパターン
     # 例: /exe05/samples/create/
     path('samples/create/', views.sample_create, name='sample_create'),
+
+    # ページネーションのサンプルを表示するURLパターン
+    # 例: /exe05/paginator/
+    path('paginator/', views.sample_paginator, name='sample_paginator'),
 ]
