@@ -20,6 +20,7 @@ class TodoListView(LoginRequiredMixin, ListView):
     model = models.Todo
     template_name = 'todoapp/todo_list.html'
     context_object_name = 'todos'
+    paginate_by = 2
 
 # ============================================================
 # ToDo詳細表示用のビュー：継承元はDetailView + LoginRequiredMixin
