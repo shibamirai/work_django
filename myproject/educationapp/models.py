@@ -1,6 +1,15 @@
 from django.db import models
 
 #================================================================
+# クラス (SchoolClass) テーブル
+#================================================================
+class SchoolClass(models.Model):
+    # クラスの名前
+    name = models.CharField(max_length=100)
+    # クラスの説明
+    description = models.TextField()
+
+#================================================================
 # 生徒 (Student) テーブル
 #================================================================
 class Student(models.Model):
@@ -10,6 +19,13 @@ class Student(models.Model):
     age = models.IntegerField()
     # 入学日
     enrollment_date = models.DateField()
+    # 1対多の関係を表現するForeignKey
+    class_assigned = models.ForeignKey(
+        SchoolClass,                # 関連する Class モデル
+        on_delete=models.CASCADE,   # クラスが削除された場合、関連する生徒も削除
+        related_name="students",    # クラスから生徒を逆参照する際の名前
+        default=1                   # デフォルトで SchoolClass ID 1 に設定
+    )
 
 #================================================================
 # プロフィール (Profile) テーブル
