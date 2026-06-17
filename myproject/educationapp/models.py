@@ -10,6 +10,19 @@ class SchoolClass(models.Model):
     description = models.TextField()
 
 #================================================================
+# コース (Course) テーブル
+#================================================================
+class Course(models.Model):
+    # コースの名前
+    title = models.CharField(max_length=100)
+    # コースの説明
+    description = models.TextField()
+    # コースの開始日
+    start_date = models.DateField()
+    # コースの終了日
+    end_date = models.DateField()
+
+#================================================================
 # 生徒 (Student) テーブル
 #================================================================
 class Student(models.Model):
@@ -26,6 +39,9 @@ class Student(models.Model):
         related_name="students",    # クラスから生徒を逆参照する際の名前
         default=1                   # デフォルトで SchoolClass ID 1 に設定
     )
+    # 多対多の関係を表現するManyToManyField
+    courses = models.ManyToManyField(
+        Course, related_name="enrolled_students")
 
 #================================================================
 # プロフィール (Profile) テーブル
