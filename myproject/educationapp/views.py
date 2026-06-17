@@ -58,3 +58,12 @@ def filter_students(request):
         
     return render(request, 
                 'educationapp/student_list.html', {'students': students})
+
+# 生徒とプロフィールを結合するビュー関数
+def student_with_profile_list(request):
+    # StudentとProfileを内部結合し、全てのデータを取得
+    students_with_profiles = Student.objects.select_related('profile')
+
+    # テンプレートにデータを渡して表示
+    return render(request, 'educationapp/student_with_profile_list.html', 
+                {'students_with_profiles': students_with_profiles})

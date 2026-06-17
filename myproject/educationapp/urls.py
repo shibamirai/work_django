@@ -20,4 +20,9 @@ urlpatterns = [
     # 検索条件に一致した生徒の一覧表示ビューに対応するURLパターン
     # 例: /exe04/students/   
     path('students/', views.filter_students, name='students_where'),
+
+    # 生徒とプロフィール「１対１」を結合し、一覧表示ビューに対応するURLパターン
+    # 例: /exe04/students_with_profiles/ 
+    path('students_with_profiles/', views.student_with_profile_list, 
+        name='student_join_profile'),
 ]
