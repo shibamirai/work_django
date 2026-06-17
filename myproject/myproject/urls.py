@@ -14,4 +14,5 @@ urlpatterns = [
     path('', LoginView.as_view(template_name='login.html'), name='login'),
     path('logout/', LogoutView.as_view(), name='logout'),
     path('exe04/', include('educationapp.urls')),
+    path('exe05/', include('appendixapp.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
