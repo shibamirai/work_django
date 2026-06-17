@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>クラス別生徒リスト</title>
+</head>
+<body>
+    <h1>クラス別生徒リスト</h1>
+
+    <!-- クラス選択フォーム -->
+    <!-- ユーザーがプルダウンからクラスを選択し、表示するボタンを押すと、
+        そのクラスに所属する生徒が表示されます -->
+    <form method="get" action="{% url 'students_by_class' %}">
+        <label for="class_id">クラスを選択してください:</label>
+        <!-- クラスを選択するとjsを利用して、自動でフォームが送信される -->
+        <select name="class_id" id="class_id" onchange="this.form.submit()">
+            <option value="">-- クラスを選択 --</option>
+            {% for school_class in classes %}
+            <!-- クラスのリストをプルダウン形式で表示 -->
+            <!-- 選択されたクラスがあれば、selected属性を設定して初期表示状態を維持 -->
+            <option value="{{ school_class.id }}" 
+                {% if selected_class and selected_class.id == school_class.id %}
+                    selected
+                {% endif %}>
+                <!-- クラス名を表示 -->
+                {{ school_class.name }}
+            </option>
+            {% endfor %}
+        </select>
+    </form>
+    <hr>
+
+    <!-- 生徒リスト -->
+    {% if selected_class %}
+        <!-- 選択されたクラス名を表示 -->
+        <h2>{{ selected_class.name }}に所属する生徒</h2>
+        {% if students %}
+            <!-- 生徒が存在する場合、テーブル形式で表示 -->
+            <table border="1">
+                <!-- テーブルヘッダ -->
+                <tr>
+                    <th>名前</th>
+                    <th>年齢</th>
+                    <th>入学日</th>
+                </tr>
+                <!-- 繰り返し：行 -->
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.name }}</td>
+                    <td>{{ student.age }}</td>
+                    <td>{{ student.enrollment_date }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        {% else %}
+            <!-- 生徒が存在しない場合のメッセージ -->
+            <p>このクラスには生徒が登録されていません。</p>
+        {% endif %}
+    {% else %}
+        <!-- クラスが選択されていない場合のメッセージ -->
+        <p>プルダウンからクラスを選択してください。</p>
+    {% endif %}
+    
+    <!-- Django ORM操作一覧へのリンク -->
+    <a href="{% url 'orm_index' %}">Django ORM 操作一覧へ</a>
+</body>
+</html>

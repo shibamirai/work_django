@@ -25,4 +25,13 @@ urlpatterns = [
     # 例: /exe04/students_with_profiles/ 
     path('students_with_profiles/', views.student_with_profile_list, 
         name='student_join_profile'),
+
+    # クラスに所属している生徒「１対多」の一覧表示ビューに対応するURLパターン
+    # 例: /exe04/class_students/     
+    path('class_students/', views.class_students, name='students_by_class'),
+
+    # 生徒が所持する資格「多対多」の一覧表示ビューに対応するURLパターン
+    # 例: /exe04/students_with_courses/         
+    path('students_with_courses/', views.students_with_courses, 
+        name='student_join_table_courses'),
 ]
