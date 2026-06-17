@@ -12,4 +12,8 @@ urlpatterns = [
     # 生徒の一覧表示ビューに対応するURLパターン
     # 例: /exe04/student_list/
     path('student_list/', views.get_all_student, name='student_list'), 
+
+    # 生徒の詳細表示ビューに対応するURLパターン
+    # 例: /exe04/student/<int:id>/
+    path('student/<int:id>/', views.get_student_by_id, name='student_detail'),
 ]

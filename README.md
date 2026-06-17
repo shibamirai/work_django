@@ -62,6 +62,11 @@ sqlite3 コマンドを Windows で使用するには SQLite CLI をインスト
 ## CHAPTER 9 データ分析の実装
 ## CHAPTER 10 認証と認可
 ## CHAPTER 11 データベース操作 (ORM の活用)
+
+### 11-2 データの取得（全件・1件・条件検索）
+
+- リスト11.11 は views.py ではなく urls.py です
+
 ## APPENDIX 1 HTML の効率的な管理 (テンプレートの継承)
 ## APPENDIX 2 アプリ品質の向上 (テストの基礎)
 ## APPENDIX 3 データ表示の改善 (ページネーション)

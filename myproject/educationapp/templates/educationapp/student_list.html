@@ -16,7 +16,12 @@
         </tr>
         {% for student in students %}
         <tr>
-            <td>{{ student.name }}</td>
+            <td>
+                <!-- 名前をクリックすると、生徒の詳細ページに移動するリンクを追加 -->
+                <a href="{% url 'student_detail' student.id %}">
+                    {{ student.name }}
+                </a>
+            </td>
             <td>{{ student.age }}</td>
             <td>{{ student.enrollment_date }}</td>
         </tr>
