@@ -1,4 +1,4 @@
-# Python Django 本格入門
+# Python Django 本格入門 補足資料
 
 ## CHAPTER 1 開発を始める準備
 
