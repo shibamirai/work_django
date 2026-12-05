@@ -6,7 +6,7 @@
 
 Miniconda は環境構築が簡単ですが、機械学習以外の仕事の現場ではあまり使われないため、Python のインストールおよび仮想環境の構築は公式の方法で行います。
 
-- [Windows 環境の Python](https://www.python.jp/install/windows/index.html)
+- [Windows 環境の Python](https://libertytree-seek.com/contents/setup-tools/1265/)
 - [MacOS 環境の Python](https://www.python.jp/install/macos/index.html)
 
 この方法の場合、仮想環境はディレクトリごとに用意します。ですので「1-3-2」の 仮想環境の構築と「1-3-3」の Django のインストールは行わず、「1-4-3」でワークスペースを作成した後、そのワークスペースのフォルダで仮想環境を作成・有効化してから Django のインストールを行ってください。
